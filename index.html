@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIT1045 · 我的复习课</title>
+<style>
+:root {
+  --ink:#24243b; --muted:#636480; --line:#b9b6d6; --accent:#5b49bc;
+  --soft:#e6e1ff; --paper:#eeedfa; --white:#fffefd; --navy:#2a2851;
+  --plum:#393266; --yellow:#ffd77a; --shadow:#bab5d7;
+}
+* { box-sizing:border-box }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; color:var(--ink); background:var(--paper);
+  font:16px/1.76 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background-image:radial-gradient(#cbc7ed 0.8px, transparent 0.8px);
+  background-size:12px 12px;
+}
+button,input,textarea { font:inherit }
+button {
+  cursor:pointer; padding:9px 13px; color:var(--navy);
+  background:#fffefd; border:2px solid var(--line); border-radius:0;
+  box-shadow:2px 2px 0 #d1cde7;
+  font-weight:600; line-height:1.35; transition:background .13s,transform .13s,box-shadow .13s;
+}
+button:hover { border-color:var(--accent); background:#f0ebff }
+button:active { transform:translate(2px,2px); box-shadow:none }
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid #9a7cff; outline-offset:3px }
+.primary { background:#6c58cf;color:#fff;border-color:#4a3ba0;box-shadow:3px 3px 0 #a9a0d8 }
+.primary:hover { background:#5443b6;border-color:#392985 }
+.quiet { background:transparent }
+.small { font-size:14px;color:var(--muted) }
+a { color:var(--accent);text-decoration:none;font-weight:600 }
+a:hover { text-decoration:underline }
+header {
+  position:sticky; z-index:5; top:0; color:#fff;
+  background:var(--navy); border-bottom:4px solid #9180ed; padding:12px 32px;
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+}
+.brand { display:flex;align-items:center;gap:14px; }
+.pixel-mark {
+  width:48px;height:44px; flex:0 0 48px; position:relative; background:#b2a3ff;
+  border:4px solid #1c1b39; box-shadow:3px 3px 0 #ffd77a;
+}
+.pixel-mark::before {
+  content:"";position:absolute;left:5px;top:5px;width:29px;height:23px;
+  background:#242347; border:3px solid #dfd5ff;
+}
+.pixel-mark::after {
+  content:"";position:absolute;left:13px;top:14px;width:5px;height:5px;background:#ffd77a;
+  box-shadow:5px 5px #ffd77a,0 10px #ffd77a,15px 10px #bdf2f0,20px 10px #bdf2f0;
+}
+header strong { display:block;font:700 20px/1.45 "Menlo","PingFang SC",monospace;letter-spacing:-.045em }
+header span { font:13px/1.5 "Menlo","PingFang SC",monospace;color:#dfdafd }
+header .actions { margin:0 }
+header button {
+  font-size:13px;color:#f1ebff;background:#3d366d;border-color:#7464ac;
+  box-shadow:2px 2px 0 #19182f;
+}
+header button:hover { color:#211d43;background:#e4daff;border-color:#cbbdff }
+.shell { display:grid;grid-template-columns:284px minmax(0,1fr);max-width:1380px;margin:auto;min-height:calc(100vh - 85px) }
+aside {
+  background:#e7e3f8;border-right:2px solid #b8b2d8;
+  padding:24px 17px;position:sticky;top:85px;max-height:calc(100vh - 85px);
+  overflow:auto;scrollbar-color:#aca3d5 #e7e3f8;
+}
+aside input { width:100%;padding:9px 10px;border:2px solid #b5aad7;border-radius:0;background:#fff;color:var(--ink);font-size:14px;box-shadow:2px 2px 0 #d0c8eb }
+aside input::placeholder{color:#77718e}
+nav h3 { font:700 13px/1.4 Menlo,"PingFang SC",monospace;color:#5d4eb1;letter-spacing:.05em;margin:22px 6px 7px;display:flex;align-items:center;gap:8px }
+nav h3::after{content:"";height:2px;flex:1;background:#c5bde3}
+nav button {
+  width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:5px;text-align:left;
+  margin:3px 0;border:2px solid transparent;background:transparent;box-shadow:none;
+  line-height:1.45;padding:9px 8px;font-size:14px;font-weight:500;
+}
+nav button:hover{background:#f4f0ff;border:2px solid #c9c0e9}
+nav button.active { background:#6852c1;color:white;border:2px solid #4a38a4;box-shadow:3px 3px 0 #b9b0dd;font-weight:650 }
+nav button span { font-size:11px;font-weight:650;color:#5442b1;white-space:nowrap;margin-left:3px }
+nav button.active span { color:#ffdf97 }
+.asideActions { display:grid;gap:10px;margin-bottom:20px }
+.asideActions button { background:#f9edc5;border-color:#bc9d52;box-shadow:3px 3px 0 #d4c293;color:#594318 }
+.asideActions a { font-size:13px;padding-left:4px }
+main { min-width:0;padding:34px 42px 80px;max-width:1060px }
+h1 { font-size:clamp(27px,3.2vw,38px);line-height:1.3;margin:10px 0 14px;letter-spacing:-.035em;color:#2c2852 }
+h2 { font-size:23px;margin:0 0 14px;line-height:1.38;color:#302c5a }
+h2::before { content:"";display:inline-block;width:11px;height:11px;margin-right:11px;vertical-align:3px;background:#8b70e1;box-shadow:3px 3px 0 #e2d8ff }
+h3 { font-size:18px;margin:20px 0 9px;line-height:1.45 }
+p { margin:8px 0 14px }
+.meta { font:700 13px/1.5 Menlo,"PingFang SC",monospace;color:#6859ae }
+.box {
+  background:var(--white);border:2px solid #beb7da;
+  border-radius:0;padding:24px 26px;margin:20px 0;box-shadow:5px 5px 0 #d2cceb;
+}
+.note {
+  border:2px solid #d0b066;border-left:7px solid #d7aa4e;
+  background:#fff4d9;color:#584123;padding:17px 19px;border-radius:0;margin:20px 0;box-shadow:4px 4px 0 #e3d4a7;
+}
+.note strong { color:#7f561f;font-size:14px }
+.note p { margin:4px 0 }
+.tabs { display:flex;gap:8px;flex-wrap:wrap;border-bottom:2px solid #c4bbe6;padding-bottom:15px;margin:27px 0 23px }
+.tabs button { background:#f9f7ff;font-size:14px;padding:9px 13px;box-shadow:2px 2px 0 #cfc7e8 }
+.tabs .active{background:#6954c7;border-color:#49399a;color:white;box-shadow:3px 3px 0 #b5a9de}
+.actions { display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:15px 0 }
+pre {
+  white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0;padding:17px 19px;
+  background:#292742;border:3px solid #47416e;border-radius:0;color:#e8e5ff;
+  box-shadow:3px 3px 0 #c6bde1;font:14px/1.72 Menlo,Monaco,"PingFang SC",monospace;tab-size:4;
+}
+.step {
+  background:#f1ecff;border:2px solid #bbace6;border-left:6px solid #8c70d7;
+  padding:15px 17px;min-height:88px;box-shadow:3px 3px 0 #e0d6f6;
+}
+.answer { border-left:4px solid #9b81e3;padding:7px 15px;margin-top:14px;background:#f3f0ff }
+.error { color:#9c324b;background:#ffe3e8;padding:10px 13px;border:2px solid #e5a2b2 }
+.correct { color:#205b69;background:#e1f5f5;padding:10px 13px;border:2px solid #8bcacb }
+textarea {
+  width:100%;min-height:86px;resize:vertical;padding:11px;
+  border:2px solid #bdb3dc;border-radius:0;background:#fdfcff;color:#30274f;
+  font:14px/1.7 Menlo,Monaco,"PingFang SC",monospace;
+}
+textarea.editor { min-height:350px;white-space:pre;overflow:auto;tab-size:4;background:#292742;color:#e7e2ff;border-color:#665887;box-shadow:4px 4px 0 #d1c7e7;caret-color:#fff }
+textarea.editor::selection { background:#6b55ab;color:#fff }
+details { margin:16px 0 }
+summary { cursor:pointer;color:var(--accent);font-weight:700 }
+.list { padding-left:23px }
+.question { border-bottom:2px dashed #d3caeb;padding:0 0 23px;margin:0 0 23px }
+.question:last-child { border:0;margin:0;padding:0 }
+.score { display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:23px 0 }
+.score div { background:#fff;border:2px solid #bdb5db;padding:17px 16px;box-shadow:4px 4px 0 #d0cae8;font-size:13px;color:#625982 }
+.score div:nth-child(2){background:#f5ebff;border-color:#c9a9e9;box-shadow:4px 4px 0 #dec9ef}
+.score div:nth-child(3){background:#fff1d4;border-color:#d6bb76;box-shadow:4px 4px 0 #e8d6a9}
+.score strong { display:block;font:700 27px/1.4 Menlo,monospace;color:#443789 }
+.lessonlink { display:flex;justify-content:space-between;gap:13px;align-items:center;padding:13px 0;border-bottom:1px dashed #d5ccec }
+.lessonlink:last-child{border-bottom:none;padding-bottom:2px}
+.lessonlink button { text-align:left;flex-shrink:0;font-size:13px;min-width:64px }
+.grid2 { display:grid;grid-template-columns:1fr 1fr;gap:14px }
+.tag { display:inline-block;padding:3px 7px;background:#e7dfff;color:#543db0;border:1px solid #c5b4ed;font:700 12px/1.4 Menlo,"PingFang SC",monospace;vertical-align:1px }
+.empty { color:var(--muted);padding:18px 0 }
+.print-only { display:none }
+.navtoggle { display:none }
+@media(max-width:1000px){header{padding:12px 18px}.shell{grid-template-columns:248px minmax(0,1fr)} main{padding:30px 25px 60px}.brand{gap:9px}.pixel-mark{width:40px;height:40px;flex-basis:40px}.pixel-mark::before{left:3px;width:26px}.pixel-mark::after{left:10px}}
+@media(max-width:800px){header{padding:10px 14px;position:static;flex-wrap:wrap}header strong{font-size:17px}header .actions{gap:6px}header button{padding:7px 8px;font-size:12px}.shell{display:block}aside{position:static;max-height:350px;border-right:0;border-bottom:2px solid var(--line);display:none}aside.open{display:block}.navtoggle{display:inline-block}main{padding:22px 16px 55px}h1{font-size:28px}.box{padding:17px}.grid2{grid-template-columns:1fr}.score{grid-template-columns:repeat(3,1fr);gap:6px}.score div{padding:8px;font-size:11px}.score strong{font-size:20px}.note{padding:12px}.tabs{gap:5px}.tabs button{font-size:13px;padding:7px 9px}}
+@media print{header,aside,main,.navtoggle{display:none!important}.shell{display:block}.print-only{display:block}body{background:white;font-size:12pt;line-height:1.55;color:#222}.print-page{break-before:page}.print-page:first-child{break-before:auto}pre{font-size:10pt;break-inside:auto;background:#f3f1f9;color:#26223a;border:1px solid #bbb;box-shadow:none}.print-only h1{font-size:22pt}h2,h3{break-after:avoid}.box{border:0;padding:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="pixel-mark" aria-hidden="true"></div><div><strong>FIT1045 / 我的复习课</strong><span id="progress">P1–P4</span></div></div><div class="actions"><button class="navtoggle" id="toggle">课程目录</button><button id="home">复习计划</button><button id="export">导出学习记录</button><button id="print">打印复习手册 / PDF</button></div></header>
+<div class="shell"><aside id="sidebar"><div class="asideActions"><button id="weak">我的薄弱点和错题</button><a href="https://programmers.guide/" target="_blank" rel="noopener">Field Guide 教材 ↗</a></div><input id="search" type="search" aria-label="搜索知识点" placeholder="搜索 return、循环、坐标"><nav id="nav"></nav></aside><main id="main" aria-live="polite"></main></div>
+<section class="print-only" id="handbook"></section>
+<script>
+const units=[
+  {
+    "stage": "P1",
+    "title": "程序结构、输出与 return",
+    "weak": "掌握完整程序结构、输出换行与 return 的执行顺序。",
+    "lesson": [
+      "先找到 main。#include \"splashkit.h\" 是引入库的声明，int main() 是入口，花括号包住执行的语句。语句末尾通常要有英文分号。",
+      "write 在当前行输出，write_line 输出并换行；空格、句号只有在字符串中写出来才会显示。return 0; 结束 main 并返回正常状态。return 1; 同样结束 main，通常报告失败状态；两者都不会主动打印状态码。main 末尾可以省略 return 0;。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    write(\"Welcome \");\n    write_line(\"Alex.\");\n    return 0;\n    write_line(\"Late\");\n}",
+      "result": "Welcome Alex.",
+      "steps": [
+        "进入 main。",
+        "write 把 Welcome 和一个空格放到当前行。",
+        "write_line 接着写 Alex. 并换行。",
+        "return 0; 退出。后面的 Late 不执行。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "输出几行？",
+        "code": "write(\"A\");\nwrite_line(\"B\");\nwrite_line(\"C\");",
+        "answer": "AB\nC",
+        "why": "第一个 write 不换行，第二句补上 B 后换行。"
+      },
+      {
+        "prompt": "屏幕最终显示什么？",
+        "code": "write_line(\"Start\");\nreturn 1;\nwrite_line(\"End\");",
+        "answer": "Start",
+        "why": "return 1 立即结束；状态码不是输出。"
+      }
+    ],
+    "practice": {
+      "prompt": "写一个完整程序：第一行 Welcome to FIT1045!，必须用三条语句；第二行 I love C++。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    write(\"Welcome \");\n    write(\"to \");\n    write_line(\"FIT1045!\");\n    write_line(\"I love C++.\");\n    return 0;\n}",
+      "result": "Welcome to FIT1045!\nI love C++.",
+      "hints": [
+        "先写 #include 和 int main()，括号内空白。",
+        "第一行用两次 write，第三次 write_line。",
+        "最后一行用 write_line，注意句号。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    ______\n    ______\n    ______\n    ______\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P2",
+    "title": "坐标、绘图与画面顺序",
+    "weak": "区分屏幕坐标、绘图参数、背景和刷新顺序。",
+    "lesson": [
+      "原点在窗口左上方。X 向右增大，Y 向下增大。圆使用圆心和半径；矩形和椭圆使用外接矩形左上角、宽、高；直线用两端点；三角形用三个顶点。fill 填充，draw 通常画边框。",
+      "open_window(标题,宽,高) 创建窗口；clear_screen 设定背景并清除原画面；refresh_screen 将绘制结果呈现；delay 的单位是毫秒。绘制使用次序叠加，最后画的图形会遮挡重叠区域。",
+      "draw_text(文字,颜色,x,y) 用默认字体从指定位置绘制；自定义字体需要先 load_font，再使用字体名称和字号的重载。默认写法即可满足本节。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    open_window(\"Shapes\", 400, 300);\n    clear_screen(COLOR_WHITE);\n    fill_rectangle(COLOR_BLUE, 100, 50, 200, 200);\n    fill_circle(COLOR_RED, 200, 150, 40);\n    draw_line(COLOR_BLACK, 0, 150, 400, 150);\n    draw_text(\"Hello\", COLOR_BLACK, 10, 10);\n    refresh_screen();\n    delay(3000);\n    return 0;\n}",
+      "result": "白色 400×300 窗口；蓝矩形中央有红圆，黑横线覆盖其上，左上角文字 Hello；约3秒。",
+      "steps": [
+        "窗口左上 (0,0)，右下边界 (400,300)。",
+        "先清白底；矩形左上 (100,50)，右下边界 (300,250)。",
+        "圆心 (200,150)，半径40，直径80。",
+        "直线两个点 y 相同，水平穿过圆心。",
+        "最后刷新并停留。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "圆向右20、向上10；写新坐标 x,y。",
+        "code": "fill_circle(COLOR_BLUE, 100, 80, 30);",
+        "answer": "120,70",
+        "why": "右移增加 X，上移减少 Y。"
+      },
+      {
+        "prompt": "矩形右下边界 x,y？",
+        "code": "fill_rectangle(COLOR_RED, 50, 80, 200, 100);",
+        "answer": "250,180",
+        "why": "左上角加宽、高。"
+      }
+    ],
+    "practice": {
+      "prompt": "写出完整图形程序：窗口900×400、白背景，中央蓝色圆半径60；再画黑色圆形边框，停留3秒。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    open_window(\"My First Game\", 900, 400);\n    clear_screen(COLOR_WHITE);\n    fill_circle(COLOR_BLUE, 450, 200, 60);\n    draw_circle(COLOR_BLACK, 450, 200, 60);\n    refresh_screen();\n    delay(3000);\n    return 0;\n}",
+      "result": "中心 (450,200)，蓝色实心圆、黑色边框，白底，3秒。",
+      "hints": [
+        "先求中心：宽/2，高/2。",
+        "先清屏再 fill，再 draw 边框。",
+        "最后 refresh_screen(); delay(3000);。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    open_window(______);\n    clear_screen(______);\n    ______\n    ______\n    refresh_screen();\n    ______\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P2",
+    "title": "整数、小数、表达式与转换",
+    "weak": "注意整数除法、小数转换及除数为零的规则。",
+    "lesson": [
+      "右边先计算，左边类型最后决定保存方式。整数 / 整数产生整数商，舍弃小数部分；一方为 double 时进行浮点除法。int 接收小数时向零截断。",
+      "% 是整数余数；乘、除、余数优先于加减，括号可以改变计算顺序。0 / 100 合法，整数除数为0时属于未定义行为。课程常用 to_integer / to_double / to_string，static_cast 了解即可。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    double a = 9 / 2;\n    double b = 9.0 / 2;\n    int c = 9.0 / 2;\n    write_line(a);\n    write_line(b);\n    write_line(c);\n    return 0;\n}",
+      "result": "4\n4.5\n4",
+      "steps": [
+        "9/2 先算整数4，再转 double 4.0。",
+        "9.0/2 算 double 4.5。",
+        "c 接受4.5，截断为4。",
+        "输出按变量当时的值。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "依次写出两个运算结果。",
+        "code": "write_line(17 % 4);\nwrite_line(2 + 3 * 4);",
+        "answer": "1\n14",
+        "why": "余数为1，乘法先于加法。"
+      },
+      {
+        "prompt": "输出的数值？",
+        "code": "double result = 15 / 4 + 2;\nwrite_line(result);",
+        "answer": "5",
+        "why": "先 15/4=3，再加2；最后转换为 double。"
+      }
+    ],
+    "practice": {
+      "prompt": "写程序保存 total=7、count=2；输出整数商和精确小数商（借助 1.0 让运算以 double 进行）。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    int total = 7;\n    int count = 2;\n    write_line(total / count);\n    write_line(1.0 * total / count);\n    return 0;\n}",
+      "result": "3\n3.5",
+      "hints": [
+        "先声明两个 int。",
+        "直接除法为整数。",
+        "让其中一个操作数成为 double 再除。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    int total = 7;\n    int count = 2;\n    write_line(______);\n    write_line(______);\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P2",
+    "title": "字符串、read_line 与转换",
+    "weak": "区分字符串拼接、读取与数值转换。",
+    "lesson": [
+      "字符串字面量 \"Hello\" 和 \"World\" 不能直接用 + 连接。string 变量可以和字符串字面量连接；数字要先 to_string。write_line(10+5) 输出15，write_line(\"10+5\") 输出文字。",
+      "每次执行 read_line() 都等待一行输入，然后返回 string。变量在等号左边决定数据存到哪里。to_integer 把合法整数文本转换为 int；to_double 转换小数；to_string 将数值转成字符串。length_of 计算英文字符串长度。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    write(\"Name: \");\n    string name = read_line();\n    write(\"Age: \");\n    int age = to_integer(read_line());\n    write_line(\"Hello \" + name);\n    write_line(\"Next age: \" + to_string(age + 1));\n    return 0;\n}",
+      "result": "输入 Alex 再输入 20：\nName: Alex\nAge: 20\nHello Alex\nNext age: 21",
+      "steps": [
+        "第一次 read_line 等待 Alex，name 保存文本。",
+        "第二次 read_line 等待20，先得到 \"20\"。",
+        "to_integer 得到20，age 保存整数。",
+        "拼接姓名，最后先算 age+1 再转字符串。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "输入 10，输出什么？",
+        "code": "string x = read_line();\nwrite_line(x + \"5\");",
+        "answer": "105",
+        "why": "x 是 string，+ 拼接。"
+      },
+      {
+        "prompt": "依次输入10、20、30，输出两行。",
+        "code": "int a = to_integer(read_line());\nint b = to_integer(read_line());\na = to_integer(read_line());\nwrite_line(a);\nwrite_line(b);",
+        "answer": "30\n20",
+        "why": "第三次读入重新给 a 赋值；b 不变。"
+      }
+    ],
+    "practice": {
+      "prompt": "询问姓名、单价（小数）和数量（整数），输出姓名和购买总价。输入 Li、4.5、3 时最后输出 Li pays: 13.500000（具体小数格式取决于转换）。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    write(\"Name: \");\n    string name = read_line();\n    write(\"Price: \");\n    double price = to_double(read_line());\n    write(\"Quantity: \");\n    int quantity = to_integer(read_line());\n    double total = price * quantity;\n    write_line(name + \" pays: \" + to_string(total));\n    return 0;\n}",
+      "result": "输入 Li、4.5、3；总价数值13.5，显示格式可能有尾零。",
+      "hints": [
+        "先写三组 write 和 read_line。",
+        "价格 double，数量 int。",
+        "计算 total 再 to_string 拼接。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    string name = ______;\n    double price = ______;\n    int quantity = ______;\n    double total = ______;\n    write_line(______);\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P2",
+    "title": "变量、赋值、自增与常量",
+    "weak": "特别留意赋值方向、前后置自增及常量。",
+    "lesson": [
+      "声明（int x）创建变量；初始化（int x = 5）创建并赋初值；x = 7 只修改已存在的变量。x = y 从右边读取数据写到左边，之后两者独立。",
+      "x += 5 等同 x = x + 5。x++ 在表达式中先使用旧值，再修改 x；++x 先修改 x 再使用新值。单独一条语句时两者均加1。const 声明的常量初始化后不能赋值。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    int a = 5;\n    int b = a++;\n    write_line(b);\n    write_line(a);\n    write_line(a++);\n    write_line(a);\n    return 0;\n}",
+      "result": "5\n6\n6\n7",
+      "steps": [
+        "创建 a=5。",
+        "b 得到旧 a=5；a 增加到6。",
+        "输出 b=5，a=6。",
+        "a++ 先提供6，再变成7；输出6。",
+        "最后输出7。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "按顺序输出 x 与 y。",
+        "code": "int x = 10;\nint y = x++;\nwrite_line(x);\nwrite_line(y);",
+        "answer": "11\n10",
+        "why": "被 ++ 改动的是 x；y 保存旧值。"
+      },
+      {
+        "prompt": "输出两行。",
+        "code": "int x = 8;\nwrite_line(x);\nwrite_line(x--);",
+        "answer": "8\n8",
+        "why": "普通读值不会修改 x；后置减使用旧值。"
+      }
+    ],
+    "practice": {
+      "prompt": "窗口宽800高600用 const；声明坐标 x=100、y=100；x 增加50，y 减少20，在最终坐标画红圆。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    const int WIDTH = 800;\n    const int HEIGHT = 600;\n    int x = 100;\n    int y = 100;\n    x += 50;\n    y -= 20;\n    open_window(\"Move\", WIDTH, HEIGHT);\n    clear_screen(COLOR_WHITE);\n    fill_circle(COLOR_RED, x, y, 30);\n    refresh_screen();\n    delay(3000);\n    return 0;\n}",
+      "result": "红圆圆心(150,80)，半径30。",
+      "hints": [
+        "常量仅用来保存固定尺寸。",
+        "更新 x、y 后再画圆。",
+        "完成标准绘图步骤。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    // 在这里写自己的代码\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P2",
+    "title": "水瓶项目：比例、坐标与完整流程",
+    "weak": "练习百分比、水位高度及屏幕 Y 坐标。",
+    "lesson": [
+      "百分数 p 输入25就表示25%，换成比例必须 p/100.0。水高 = 瓶高×比例。瓶底 = 顶部Y+瓶高；水面Y=瓶底-水高，因为屏幕Y向下增大。",
+      "分解问题：固定尺寸→读取输入→算几何位置→绘制水→绘制边框→刷新。0%时水高0，满瓶100%时水面刚好是瓶顶。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    const int H = 400;\n    const int TOP = 50;\n    double p = 75;\n    double water_height = H * p / 100.0;\n    double water_y = TOP + H - water_height;\n    write_line(water_height);\n    write_line(water_y);\n    return 0;\n}",
+      "result": "300\n150",
+      "steps": [
+        "H=400，TOP=50，瓶底450。",
+        "p=75，比例0.75。",
+        "水高300。",
+        "水面450-300=150。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "25%时水高、水面Y，依次两行。",
+        "code": "H=400, TOP=50, p=25",
+        "answer": "100\n350",
+        "why": "400×0.25=100，450-100=350。"
+      },
+      {
+        "prompt": "0%时水高、水面Y，依次两行。",
+        "code": "H=400, TOP=50, p=0",
+        "answer": "0\n450",
+        "why": "零作被除数合法，水面在底部。"
+      }
+    ],
+    "practice": {
+      "prompt": "编写水瓶程序：瓶左上(100,50)，宽100、高400，用户输入0–100合法百分比；绘制蓝水及黑边框。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    const int X = 100;\n    const int Y = 50;\n    const int W = 100;\n    const int H = 400;\n    write(\"Percentage: \");\n    double p = to_double(read_line());\n    double h = H * p / 100.0;\n    double top = Y + H - h;\n    open_window(\"Bottle\", 400, 500);\n    clear_screen(COLOR_WHITE);\n    fill_rectangle(COLOR_BLUE, X, top, W, h);\n    draw_rectangle(COLOR_BLACK, X, Y, W, H);\n    refresh_screen();\n    delay(5000);\n    return 0;\n}",
+      "result": "输入50时水高200，水面Y=250，水从底部向上填充。",
+      "hints": [
+        "先声明固定尺寸，读百分数。",
+        "两条 double 计算水高、水面。",
+        "先填水再绘边框。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    // 在这里写自己的代码\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P3",
+    "title": "if / else / else if：执行路径",
+    "weak": "区分多个独立 if 与同一 else if 链。",
+    "lesson": [
+      "if 括号内是布尔条件，语句块在条件真时执行。else 没有自己的条件；else if 在前面的分支未命中时判断新条件。单条 if-else 链最多一个分支。",
+      "两个独立 if 都会重新判断，并读取当时的变量值。== 比较，= 赋值，!= 不等于；区间边界要特别留意 >= 与 <=。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    int x = 10;\n    if (x > 5)\n    {\n        x -= 3;\n    }\n    if (x > 8)\n    {\n        x += 10;\n    }\n    write_line(x);\n    return 0;\n}",
+      "result": "7",
+      "steps": [
+        "x=10。",
+        "第一次判断真，x 变7。",
+        "第二个独立 if 判断7>8为假。",
+        "输出7。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "输出哪些字母，分行写。",
+        "code": "int n = 30;\nif (n > 10) write_line(\"A\");\nelse if (n > 20) write_line(\"B\");",
+        "answer": "A",
+        "why": "第一个分支已成立，后续 else if 跳过。"
+      },
+      {
+        "prompt": "最终 x 是多少？",
+        "code": "int x = 5;\nif (x == 5) x += 10;\nelse x -= 10;",
+        "answer": "15",
+        "why": "执行真分支后跳过 else。"
+      }
+    ],
+    "practice": {
+      "prompt": "读入整数成绩：80以上HD，70–79 D，60–69 C，其余 Other。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    write(\"Score: \");\n    int score = to_integer(read_line());\n    if (score >= 80)\n    {\n        write_line(\"HD\");\n    }\n    else if (score >= 70)\n    {\n        write_line(\"D\");\n    }\n    else if (score >= 60)\n    {\n        write_line(\"C\");\n    }\n    else\n    {\n        write_line(\"Other\");\n    }\n    return 0;\n}",
+      "result": "75→D，80→HD，59→Other。",
+      "hints": [
+        "先读取整数。",
+        "按从高到低的门槛判断。",
+        "else 处理其他情况。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    // 在这里写自己的代码\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P3",
+    "title": "Bool、AND / OR / NOT",
+    "weak": "检查 OR、AND、NOT 的真值及布尔变量更新。",
+    "lesson": [
+      "bool 可存 true/false；比较结果只保存计算当时的值。修改原数据不会自动重算旧 bool。! 取反，&&/and 两边都真，||/or 至少一边真。NAND 是先 AND 再取反。",
+      "优先级 !、&&、||。括号改变结合方式。短路：&& 左假、|| 左真时跳过右边。! 单独运算不修改变量，ready = !ready 才赋值。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    int age = 17;\n    bool has_permission = true;\n    bool adult = age >= 18;\n    if (adult || has_permission)\n    {\n        write_line(\"Yes\");\n    }\n    age = 20;\n    if (!adult)\n    {\n        write_line(\"Old result\");\n    }\n    return 0;\n}",
+      "result": "Yes\nOld result",
+      "steps": [
+        "adult 计算17>=18，为 false。",
+        "false OR true 为 true，输出Yes。",
+        "age 改成20，但 adult 仍 false。",
+        "!adult 真，输出Old result。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "true 或 false？",
+        "code": "false && false",
+        "answer": "false",
+        "why": "AND要求都真；NAND才会取反为真。"
+      },
+      {
+        "prompt": "输出什么？",
+        "code": "bool is_open = false;\nbool has_key = true;\nif (!is_open && has_key) write_line(\"Open\");\nelse write_line(\"Wait\");",
+        "answer": "Open",
+        "why": "!false 为 true，两边同时真。"
+      }
+    ],
+    "practice": {
+      "prompt": "读整数 percent。若范围0–100输出 Valid，否则 Invalid；再声明 bool is_full 表示是否100，若为真再输出 Full。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    write(\"Percent: \");\n    int percent = to_integer(read_line());\n    bool valid = percent >= 0 && percent <= 100;\n    bool is_full = percent == 100;\n    if (valid)\n    {\n        write_line(\"Valid\");\n        if (is_full) write_line(\"Full\");\n    }\n    else\n    {\n        write_line(\"Invalid\");\n    }\n    return 0;\n}",
+      "result": "100→Valid、Full；-1→Invalid；25→Valid。",
+      "hints": [
+        "范围内要用 AND。",
+        "满瓶用 ==。",
+        "只有合法时再检查是否满。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    // 在这里写自己的代码\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P3",
+    "title": "while 循环、计数和累加",
+    "weak": "累计求和时记录每次更新和退出时计数器。",
+    "lesson": [
+      "while 先判断，每轮执行全部循环体，然后重新判断。初始值、条件、更新三个位置都要定位。条件一开始为假时执行0次。",
+      "total += i 保存累计值；i 更新仍然要执行，哪怕它是最后一轮。输出写在循环内会每轮输出，外面只输出最终结果。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    int i = 2;\n    int total = 0;\n    while (i <= 8)\n    {\n        total += i;\n        i += 2;\n    }\n    write_line(total);\n    write_line(i);\n    return 0;\n}",
+      "result": "20\n10",
+      "steps": [
+        "i=2,total=0。",
+        "第1轮：total=2，i=4。",
+        "第2轮：total=6，i=6。",
+        "第3轮：total=12，i=8。",
+        "第4轮：total=20，i=10。",
+        "10<=8为假，循环退出，输出20和10。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "输出总和以及最后i。",
+        "code": "int i = 1, total = 0;\nwhile (i <= 4) { total += i; i++; }\nwrite_line(total); write_line(i);",
+        "answer": "10\n5",
+        "why": "1+2+3+4为10；最后更新到5。"
+      },
+      {
+        "prompt": "分三行输出。",
+        "code": "int i=1, total=0;\nwhile(i<=3){ total+=i; write_line(total); i++; }",
+        "answer": "1\n3\n6",
+        "why": "输出在循环体内部。"
+      }
+    ],
+    "practice": {
+      "prompt": "使用 while 累计1到5并输出总和；再输出退出时的计数器。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    int i = 1;\n    int total = 0;\n    while (i <= 5)\n    {\n        total += i;\n        i++;\n    }\n    write_line(total);\n    write_line(i);\n    return 0;\n}",
+      "result": "15\n6",
+      "hints": [
+        "先声明计数器和累加器。",
+        "每轮先加当前 i，再自增。",
+        "两个输出都放循环外。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    int i = ______;\n    int total = ______;\n    while (______)\n    {\n        ______\n        ______\n    }\n    write_line(total);\n    write_line(i);\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P3",
+    "title": "输入验证与 do...while",
+    "weak": "明确每次读取输入、格式检查和范围检查的顺序。",
+    "lesson": [
+      "read_line 读入 string。is_integer/is_double 返回 bool；先验证格式再转换。范围错误条件 x<1 or x>5；内外循环需要确保每次更新输入。",
+      "do...while 先执行至少一次，再判断末尾条件；末尾需要分号。建议将格式验证放在每次范围检查之前。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    string input;\n    int option;\n    do\n    {\n        write(\"Option: \");\n        input = read_line();\n        while (!is_integer(input))\n        {\n            write(\"Whole number: \");\n            input = read_line();\n        }\n        option = to_integer(input);\n    }\n    while (option < 1 || option > 5);\n    write_line(\"Accepted\");\n    return 0;\n}",
+      "result": "示例输入 abc、9、3；最后 Accepted。",
+      "steps": [
+        "第一次读取abc，is_integer为假，取反为真，进入格式重试。",
+        "读取9，格式通过，转成9。",
+        "9>5，do循环再次询问。",
+        "读取3，格式通过，范围也通过。",
+        "末尾条件为假，退出并输出Accepted。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "依次输入 Hello、3.5、42，循环体执行几次？",
+        "code": "string input=read_line();\nwhile(!is_integer(input)){ input=read_line(); }",
+        "answer": "2",
+        "why": "Hello、3.5触发重试；42不进入循环。"
+      },
+      {
+        "prompt": "输出什么？",
+        "code": "int x=10;\ndo { write_line(x); x++; } while(x<5);",
+        "answer": "10",
+        "why": "do先执行一次，之后才判断。"
+      }
+    ],
+    "practice": {
+      "prompt": "反复读取文本直至输入合法整数，再验证范围1–5。可使用 do...while 包住格式验证。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    int option;\n    do\n    {\n        write(\"Option 1-5: \");\n        string raw = read_line();\n        while (!is_integer(raw))\n        {\n            write(\"Whole number: \");\n            raw = read_line();\n        }\n        option = to_integer(raw);\n    }\n    while (option < 1 || option > 5);\n    write_line(option);\n    return 0;\n}",
+      "result": "输入 2.5、7、0、4 后接受4。",
+      "hints": [
+        "option必须在do外声明，末尾条件才能访问。",
+        "每次外循环读字符串，再检查格式。",
+        "格式通过才能转换，再检查范围。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    // 在这里写自己的代码\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P3",
+    "title": "for、嵌套循环和筛选",
+    "weak": "注意从零开始的循环次数和循环内筛选。",
+    "lesson": [
+      "for(初始化;条件;更新) 的顺序是初始化一次→检查→循环体→更新→再次检查。for内声明的i在循环外无法访问。",
+      "if 在for内部只筛选本轮；外层进入几次与实际输出多少次是两个计数。嵌套循环中每一次外层迭代会重新启动完整内层。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    for (int i = 1; i <= 3; i++)\n    {\n        for (int j = 1; j <= 2; j++)\n        {\n            write_line(j);\n        }\n    }\n    return 0;\n}",
+      "result": "1\n2\n1\n2\n1\n2",
+      "steps": [
+        "外层i=1：j从1到2，输出1、2，再变3退出内层。",
+        "外层i=2，j重新初始化为1，再输出1、2。",
+        "外层i=3，再输出1、2。",
+        "i=4，退出外层。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "输出几次Hello？",
+        "code": "for(int i=0;i<3;i++) write_line(\"Hello\");",
+        "answer": "3",
+        "why": "i=0,1,2一共三次。"
+      },
+      {
+        "prompt": "逐行输出。",
+        "code": "for(int i=1;i<=5;i++){if(i<3)write_line(i);}",
+        "answer": "1\n2",
+        "why": "循环5次，输出2次。"
+      }
+    ],
+    "practice": {
+      "prompt": "用for遍历1至10，输出所有偶数，再输出偶数总和。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    int total = 0;\n    for (int i = 1; i <= 10; i++)\n    {\n        if (i % 2 == 0)\n        {\n            write_line(i);\n            total += i;\n        }\n    }\n    write_line(total);\n    return 0;\n}",
+      "result": "2\n4\n6\n8\n10\n30",
+      "hints": [
+        "计数器从1到10。",
+        "用余数判断偶数。",
+        "输出总和在for外。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    // 在这里写自己的代码\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P3",
+    "title": "break、continue、switch",
+    "weak": "追踪 break、continue 和 switch 的执行路径。",
+    "lesson": [
+      "break 退出最近的循环或switch；在for中不会再执行本次更新。continue 跳过本轮剩余语句，for接下来执行更新；while接下来重新检查条件。",
+      "switch 根据整型、字符或枚举值匹配case常量；case后冒号。没有break会继续向下执行（fall-through）；没有匹配时可进入default。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    for (int i = 1; i <= 6; i++)\n    {\n        if (i == 2) continue;\n        if (i == 5) break;\n        write_line(i);\n    }\n    return 0;\n}",
+      "result": "1\n3\n4",
+      "steps": [
+        "i=1，两个条件都假，输出1。",
+        "i=2，continue，跳过输出，仍更新i。",
+        "i=3、4正常输出。",
+        "i=5，break，退出，不执行i++。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "依次输出哪些字母？",
+        "code": "int n=2;\nswitch(n){case 1:write_line(\"A\");break;case 2:write_line(\"B\");case 3:write_line(\"C\");default:write_line(\"D\");}",
+        "answer": "B\nC\nD",
+        "why": "没有break，从case2贯穿到default。"
+      },
+      {
+        "prompt": "输出什么？",
+        "code": "for(int i=1;i<=6;i++){write_line(i);if(i==4)break;}",
+        "answer": "1\n2\n3\n4",
+        "why": "先输出后判断break。"
+      }
+    ],
+    "practice": {
+      "prompt": "读入菜单整数1=Start, 2=Settings, 3=Exit，其他Invalid。使用switch。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    write(\"Option: \");\n    int option = to_integer(read_line());\n    switch (option)\n    {\n        case 1:\n            write_line(\"Start\");\n            break;\n        case 2:\n            write_line(\"Settings\");\n            break;\n        case 3:\n            write_line(\"Exit\");\n            break;\n        default:\n            write_line(\"Invalid\");\n            break;\n    }\n    return 0;\n}",
+      "result": "输入2→Settings；8→Invalid。",
+      "hints": [
+        "读整数option。",
+        "每个case写冒号、语句及break。",
+        "默认分支处理其他输入。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    // 在这里写自己的代码\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P3",
+    "title": "键盘事件、游戏循环与手算",
+    "weak": "练习将键盘输入与坐标、循环结合。",
+    "lesson": [
+      "process_events() 更新输入与窗口事件；key_down 判断持续按住；key_typed 判断按键动作。quit_requested 判断是否请求退出。",
+      "循环每帧处理输入、更新坐标、clear_screen、绘图、refresh_screen(60)。手算记录每个状态，不要把更新误当输出。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    int x = 100;\n    int y = 100;\n    // 模拟一次右键、两次上键\n    x += 5;\n    y -= 5;\n    y -= 5;\n    write_line(x);\n    write_line(y);\n    return 0;\n}",
+      "result": "105\n90",
+      "steps": [
+        "初始圆心(100,100)。",
+        "右键使x变105。",
+        "第一次上键使y变95。",
+        "第二次上键使y变90。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "向上移动5，变量更新语句？",
+        "code": "int y=100;",
+        "answer": "y -= 5;",
+        "why": "屏幕正Y方向向下。"
+      },
+      {
+        "prompt": "按住右键，每帧增加5，经过3帧后x？",
+        "code": "x = 100;",
+        "answer": "115",
+        "why": "每帧读取上次更新后的x，然后再加5。"
+      }
+    ],
+    "practice": {
+      "prompt": "编写可用左右方向键移动圆的游戏循环，窗口400×300，按关闭退出。",
+      "code": "#include \"splashkit.h\"\n\nint main()\n{\n    open_window(\"Move\", 400, 300);\n    int x = 200;\n    int y = 150;\n    while (!quit_requested())\n    {\n        process_events();\n        if (key_down(RIGHT_KEY)) x += 5;\n        if (key_down(LEFT_KEY)) x -= 5;\n        clear_screen(COLOR_WHITE);\n        fill_circle(COLOR_BLUE, x, y, 30);\n        refresh_screen(60);\n    }\n    return 0;\n}",
+      "result": "蓝圆按右键向右、按左键向左；关闭窗口退出。",
+      "hints": [
+        "先建窗口和坐标。",
+        "while 内先处理事件，再判断按键。",
+        "每轮清屏、重新画圆、刷新。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    // 在这里写自己的代码\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P4",
+    "title": "Procedure、参数与调用位置",
+    "weak": "区分形参、实参、空参数列表及调用位置。",
+    "lesson": [
+      "void 过程没有返回值，每次调用从过程第一句执行，结束后回到调用点下一条语句。函数定义在main上方并不表示先运行它。",
+      "形参 Parameter 是定义括号中的变量（含类型），实参 Argument 是调用时传入的值。空参数列表表示调用无需传入数据；多个参数按位置用英文逗号分开。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nvoid show_number(int number)\n{\n    write_line(number + 5);\n}\n\nint main()\n{\n    write_line(\"Start\");\n    show_number(10);\n    show_number(20);\n    write_line(\"End\");\n    return 0;\n}",
+      "result": "Start\n15\n25\nEnd",
+      "steps": [
+        "main 先输出Start。",
+        "调用 show_number(10)，本次 number 初值10，输出15。",
+        "本次局部形参消失，回main。",
+        "调用 show_number(20)，新 number=20，输出25。",
+        "回main 输出End。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "依次输出什么？",
+        "code": "void f(){write_line(\"A\");}\nint main(){f();write_line(\"B\");f();}",
+        "answer": "A\nB\nA",
+        "why": "f 无参数，调用时执行其函数体。"
+      },
+      {
+        "prompt": "输出什么？",
+        "code": "void f(int a,int b){write_line(a-b);}\nint main(){f(9,2);}",
+        "answer": "7",
+        "why": "实参按顺序交给a,b。"
+      }
+    ],
+    "practice": {
+      "prompt": "自定义过程 show_bill(string name, int amount)，输出 Name: amount（用to_string）。在main调用两次，Li 12 和 Mo 8。",
+      "code": "#include \"splashkit.h\"\n\nvoid show_bill(string name, int amount)\n{\n    write_line(name + \": \" + to_string(amount));\n}\n\nint main()\n{\n    show_bill(\"Li\", 12);\n    show_bill(\"Mo\", 8);\n    return 0;\n}",
+      "result": "Li: 12\nMo: 8",
+      "hints": [
+        "先定义void过程，两个形参。",
+        "过程内部拼接name、冒号以及数值。",
+        "main调用两次，传入不同值。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nvoid show_bill(______)\n{\n    ______\n}\n\nint main()\n{\n    show_bill(\"Li\", 12);\n    show_bill(\"Mo\", 8);\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P4",
+    "title": "Function 与 return：替换调用位置",
+    "weak": "重点理解返回值如何代入调用位置。",
+    "lesson": [
+      "函数头前写返回类型：int、double、string、bool 等。return 表达式; 先计算结果，再交回调用点并结束当前函数。普通有返回值函数的每条正常结束路径需返回值；main末尾特殊地自动返回0。",
+      "调用本身是一个表达式。例如 add(2,3) 计算得5，就可代回 int x=5;、write_line(5); 或 5*2。没有接收变量也可以调用，结果被丢弃。返回值与屏幕输出是两个不同的动作。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint add_five(int number)\n{\n    return number + 5;\n}\n\nint main()\n{\n    int x = 10;\n    int result = add_five(x);\n    write_line(result);\n    write_line(x);\n    x = add_five(x);\n    write_line(x);\n    add_five(x);\n    write_line(x);\n    return 0;\n}",
+      "result": "15\n10\n15\n15",
+      "steps": [
+        "main x=10。",
+        "add_five(x) 的 number 初值10，return 15；result初始化为15。",
+        "输出result=15、x=10。",
+        "第二次调用返回15，赋值给x，变15。",
+        "输出15。",
+        "第三次调用返回20但丢弃；x仍15。",
+        "最后输出15。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "输出什么？",
+        "code": "int multiply(int a,int b){return a*b;}\nint main(){write_line(multiply(3,4)+2);multiply(5,6);}",
+        "answer": "14",
+        "why": "12+2=14，第二次调用返回30但没有输出。"
+      },
+      {
+        "prompt": "输出两行。",
+        "code": "int inc(int n){return n+1;}\nint main(){int x=5;int y=inc(x);write_line(x);write_line(y);}",
+        "answer": "5\n6",
+        "why": "返回值保存到y；x不会自动改变。"
+      }
+    ],
+    "practice": {
+      "prompt": "写一个 double price_total(double price, int quantity)，返回总价。main输入4.5的单价和3的数量，调用函数保存结果、输出13.5。",
+      "code": "#include \"splashkit.h\"\n\ndouble price_total(double price, int quantity)\n{\n    return price * quantity;\n}\n\nint main()\n{\n    write(\"Price: \");\n    double price = to_double(read_line());\n    write(\"Quantity: \");\n    int quantity = to_integer(read_line());\n    double total = price_total(price, quantity);\n    write_line(total);\n    return 0;\n}",
+      "result": "输入4.5然后3，最终数值13.5。",
+      "hints": [
+        "函数返回double，两个形参类型要合适。",
+        "return price * quantity;",
+        "main保存调用结果，再输出。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\ndouble price_total(______)\n{\n    return ______;\n}\n\nint main()\n{\n    double price = to_double(read_line());\n    int quantity = to_integer(read_line());\n    double total = ______;\n    write_line(total);\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P4",
+    "title": "值传递与引用传递：&",
+    "weak": "区分值的副本和引用的原变量。",
+    "lesson": [
+      "值传递 int a 为形参创建新变量，复制传入值。修改a不改变外面的x。引用传递 int &a 让a成为原变量的别名：a与x访问同一个内存格。",
+      "在简单手算题中，调用 change(x,y) 时，若定义 int &a,int b，可以把a替换成x来读，b仍需要独立的副本。&写在形参，不在调用的实参前。void过程也可以通过引用改变外部状态。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nvoid change(int &a, int b)\n{\n    a += 10;\n    b += 10;\n    write_line(a);\n    write_line(b);\n}\n\nint main()\n{\n    int x = 5;\n    int y = 20;\n    change(x, y);\n    write_line(x);\n    write_line(y);\n    return 0;\n}",
+      "result": "15\n30\n15\n20",
+      "steps": [
+        "x=5,y=20。",
+        "进入change，a引用x；b复制y=20。",
+        "a+=10修改x为15；b+=10仅改副本为30。",
+        "过程内输出15、30。",
+        "过程返回，b消失。main输出x=15、y=20。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "输出什么？",
+        "code": "void change(int &a){a=100;}\nint main(){int x=10;change(x);write_line(x);}",
+        "answer": "100",
+        "why": "a引用x，直接改变原变量。"
+      },
+      {
+        "prompt": "输出两行。",
+        "code": "void f(int a,int &b){a+=3;b+=3;}\nint main(){int x=1,y=2;f(x,y);write_line(x);write_line(y);}",
+        "answer": "1\n5",
+        "why": "只有b引用原变量y。"
+      }
+    ],
+    "practice": {
+      "prompt": "写存款过程 deposit(double &balance, double amount)，余额初始100，依次存入50和20，最后输出170。",
+      "code": "#include \"splashkit.h\"\n\nvoid deposit(double &balance, double amount)\n{\n    balance += amount;\n}\n\nint main()\n{\n    double money = 100;\n    deposit(money, 50);\n    deposit(money, 20);\n    write_line(money);\n    return 0;\n}",
+      "result": "170",
+      "hints": [
+        "balance要用&，因为修改原余额。",
+        "amount为普通值传递。",
+        "两次调用都会改变money。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nvoid deposit(______)\n{\n    ______\n}\n\nint main()\n{\n    double money = 100;\n    ______\n    ______\n    write_line(money);\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P4",
+    "title": "交换变量：临时变量 temp",
+    "weak": "练习赋值方向与临时变量交换。",
+    "lesson": [
+      "swap_values(int &a,int &b) 让两个形参引用外部原变量。a=b只读取b并修改a，b不变。若先a=b再b=a，原来a的值已经丢失。",
+      "temp先保存旧a，再把b写入a，最后把temp写入b；temp是局部变量，每次调用重新创建。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nvoid swap_values(int &a, int &b)\n{\n    int temp = a;\n    a = b;\n    b = temp;\n}\n\nint main()\n{\n    int x = 10;\n    int y = 20;\n    swap_values(x, y);\n    write_line(x);\n    write_line(y);\n    return 0;\n}",
+      "result": "20\n10",
+      "steps": [
+        "a引用x=10，b引用y=20。",
+        "temp=10。",
+        "a=b，x=20，y仍20。",
+        "b=temp，y=10。",
+        "输出20、10。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "最终x和y，分行。",
+        "code": "int x=10,y=20;\nx=y;\ny=x;",
+        "answer": "20\n20",
+        "why": "第一句覆盖x的旧值；第二句只读取已变成20的x。"
+      },
+      {
+        "prompt": "输出两行。",
+        "code": "void f(int a,int b){int temp=a;a=b;b=temp;}\nint main(){int x=10,y=20;f(x,y);write_line(x);write_line(y);}",
+        "answer": "10\n20",
+        "why": "没有&，只交换副本。"
+      }
+    ],
+    "practice": {
+      "prompt": "完整编写 swap_values，用引用交换3和9；先后输出交换前与交换后的两个值。",
+      "code": "#include \"splashkit.h\"\n\nvoid swap_values(int &a, int &b)\n{\n    int temp = a;\n    a = b;\n    b = temp;\n}\n\nint main()\n{\n    int x = 3;\n    int y = 9;\n    write_line(x);\n    write_line(y);\n    swap_values(x, y);\n    write_line(x);\n    write_line(y);\n    return 0;\n}",
+      "result": "3\n9\n9\n3",
+      "hints": [
+        "两个参数都写&。",
+        "提前保存旧a。",
+        "交换后回main输出原变量。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nvoid swap_values(______)\n{\n    ______\n    ______\n    ______\n}\n\nint main()\n{\n    int x = 3;\n    int y = 9;\n    write_line(x);\n    write_line(y);\n    swap_values(x,y);\n    write_line(x);\n    write_line(y);\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P4",
+    "title": "作用域、全局变量与局部变量",
+    "weak": "区分局部变量、全局变量及屏幕输出。",
+    "lesson": [
+      "局部变量在函数或代码块中声明，只在可见范围内使用；普通自动局部变量每次调用重新创建，调用结束后消失。全局变量定义在函数外，程序运行期间持续存在。",
+      "同名局部变量遮蔽全局变量；int score=20 是声明新变量，score=20 是给当前可见变量赋值。全局变量和引用都可能被 void 过程修改，这是一种副作用。修改值不等于输出。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint score = 10;\n\nvoid change()\n{\n    int score = 20;\n    score += 5;\n    write_line(score);\n}\n\nvoid increase()\n{\n    score += 10;\n}\n\nint main()\n{\n    change();\n    increase();\n    change();\n    write_line(score);\n    return 0;\n}",
+      "result": "25\n25\n20",
+      "steps": [
+        "全局score初始化10。",
+        "change创建局部score=20，+5后输出25；局部消失，全局10。",
+        "increase直接修改全局score到20，没有输出语句。",
+        "第二次change重新创建局部score=20，+5输出25；局部消失。",
+        "main最终输出全局20。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "输出两行？",
+        "code": "int score=10;\nvoid f(){int score=20;score+=5;write_line(score);}\nint main(){f();write_line(score);}",
+        "answer": "25\n10",
+        "why": "局部score遮蔽全局score。"
+      },
+      {
+        "prompt": "输出几行、是什么？",
+        "code": "int x=10;\nvoid f(){x+=5;}\nint main(){f();f();write_line(x);}",
+        "answer": "20",
+        "why": "全局更新两次，仅最后输出。"
+      }
+    ],
+    "practice": {
+      "prompt": "写全局points=0，过程 add_points(int amount) 修改全局积分；main加10和15，输出25。再写另一个过程 preview()，内部声明同名points=100并输出；main调用后输出全局points。",
+      "code": "#include \"splashkit.h\"\n\nint points = 0;\n\nvoid add_points(int amount)\n{\n    points += amount;\n}\n\nvoid preview()\n{\n    int points = 100;\n    write_line(points);\n}\n\nint main()\n{\n    add_points(10);\n    add_points(15);\n    write_line(points);\n    preview();\n    write_line(points);\n    return 0;\n}",
+      "result": "25\n100\n25",
+      "hints": [
+        "函数外定义全局points。",
+        "add_points直接给points加amount。",
+        "preview内使用int重新声明同名局部积分。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    // 在这里写自己的代码\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P4",
+    "title": "函数重载、声明与定义",
+    "weak": "掌握重载、函数声明与定义的区别。",
+    "lesson": [
+      "重载使用同一个函数名、不同的参数列表（数量或类型）。只改返回类型或函数体不能形成重载。调用时编译器根据实参挑选匹配签名。",
+      "声明只提供返回类型、函数名和形参列表，以分号结尾；定义提供函数体。在main下方定义函数时，应在上方先提供声明。头文件通常提供声明，cpp提供实现。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint calculate(int a, int b)\n{\n    return a + b;\n}\n\nint calculate(int a, int b, int c)\n{\n    return a * b * c;\n}\n\nint main()\n{\n    write_line(calculate(2, 3));\n    write_line(calculate(2, 3, 4));\n    return 0;\n}",
+      "result": "5\n24",
+      "steps": [
+        "两个参数的调用匹配第一个calculate，返回5。",
+        "三个参数的调用匹配第二个calculate，返回24。",
+        "两个返回值分别交给write_line。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "这行是什么？用 声明 或 定义 作答。",
+        "code": "int calculate(int x);",
+        "answer": "声明",
+        "why": "只有签名和分号，没有函数体。"
+      },
+      {
+        "prompt": "两个 int f(int a) 定义，函数体不同，是否能重载？回答 能 或 不能。",
+        "code": "int f(int a){return a+1;}\nint f(int a){return a*2;}",
+        "answer": "不能",
+        "why": "签名完全相同。"
+      }
+    ],
+    "practice": {
+      "prompt": "定义两个 total 函数：一个参数 int quantity，单价4；两个参数 int quantity,double price，自定义单价。分别输出 total(3)、total(3,4.5)。",
+      "code": "#include \"splashkit.h\"\n\nint total(int quantity)\n{\n    return quantity * 4;\n}\n\ndouble total(int quantity, double price)\n{\n    return quantity * price;\n}\n\nint main()\n{\n    write_line(total(3));\n    write_line(total(3, 4.5));\n    return 0;\n}",
+      "result": "12\n13.5",
+      "hints": [
+        "两个函数名称相同。",
+        "第一个接收一个 int，返回 int。",
+        "第二个接收 int 和 double，返回 double。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    // 在这里写自己的代码\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "P4",
+    "title": "try、throw、catch 与异常路径",
+    "weak": "区分异常抛出和正常返回。",
+    "lesson": [
+      "try包住可能抛出异常的语句；throw表达式主动抛出异常，放弃正常执行路径；catch(类型 变量) 匹配异常类型并接收异常值。if是程序自己明确的错误判定。",
+      "return交回正常结果到调用点；throw进入异常处理路径，未完成的表达式不再继续。错误编号1只是例子。此节了解为主。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\nint divide(int a, int b)\n{\n    if (b == 0)\n    {\n        throw 1;\n    }\n    return a / b;\n}\n\nint main()\n{\n    try\n    {\n        write_line(divide(10, 0));\n        write_line(\"Later\");\n    }\n    catch (int error)\n    {\n        write_line(\"Cannot divide by zero\");\n        write_line(error);\n    }\n    write_line(\"Finished\");\n    return 0;\n}",
+      "result": "Cannot divide by zero\n1\nFinished",
+      "steps": [
+        "进入try，调用divide(10,0)。",
+        "b==0为真，throw 1。",
+        "跳过return、未完成的write_line以及Later。",
+        "catch(int error)接收1，先输出错误提示，再输出1。",
+        "离开catch后执行Finished。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "用10和2调用divide，try内先write_line(divide(10,2)); 再write_line(\"Later\");，catch后输出Finished。输出？",
+        "code": "",
+        "answer": "5\nLater\nFinished",
+        "why": "没有throw，正常return5；catch跳过。"
+      },
+      {
+        "prompt": "执行throw 1之后，原函数下方的return会执行吗？回答 会 或 不会。",
+        "code": "",
+        "answer": "不会",
+        "why": "异常沿调用路径寻找匹配catch。"
+      }
+    ],
+    "practice": {
+      "prompt": "编写函数 safe_divide(int a,int b)，b为0抛出整数1，否则返回整数商。main用try调用，catch输出Invalid。",
+      "code": "#include \"splashkit.h\"\n\nint safe_divide(int a, int b)\n{\n    if (b == 0) throw 1;\n    return a / b;\n}\n\nint main()\n{\n    try\n    {\n        write_line(safe_divide(12, 0));\n    }\n    catch (int error)\n    {\n        write_line(\"Invalid\");\n    }\n    write_line(\"End\");\n    return 0;\n}",
+      "result": "Invalid\nEnd；改b=3则输出4、End。",
+      "hints": [
+        "函数内先if检查除数。",
+        "用throw 1，正常情况return a/b。",
+        "try调用，catch接收int异常。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    // 在这里写自己的代码\n    return 0;\n}"
+    }
+  },
+  {
+    "stage": "综合",
+    "title": "从空白写综合程序：订单结算",
+    "weak": "将题意分解为输入、处理、输出，再实现完整代码。",
+    "lesson": [
+      "先列输入、处理、输出。输入姓名和数量；数量必须是非负整数。处理由函数返回单价乘数量。最后输出姓名及总价。先写最小功能，再补验证，最后拆成函数。",
+      "先写函数声明和main框架，随后实现读取；每完成一个阶段就用已知输入试运行。不要试图一次记住整个程序。"
+    ],
+    "example": {
+      "code": "#include \"splashkit.h\"\n\ndouble bill(double price, int quantity)\n{\n    return price * quantity;\n}\n\nint main()\n{\n    const double PRICE = 4.5;\n    string name = \"Alex\";\n    int quantity = 3;\n    double total = bill(PRICE, quantity);\n    write_line(name + \" pays: \" + to_string(total));\n    return 0;\n}",
+      "result": "Alex pays: 13.500000（库的转换格式可能不同）",
+      "steps": [
+        "常量价格4.5。",
+        "姓名Alex，数量3。",
+        "bill返回4.5×3=13.5。",
+        "main接收返回值，拼接并输出。"
+      ]
+    },
+    "questions": [
+      {
+        "prompt": "输入 -1 与 3，哪个应该通过非负检查？",
+        "code": "",
+        "answer": "3",
+        "why": "合法条件是quantity>=0。"
+      },
+      {
+        "prompt": "函数 bill(4.5,3) 返回值是多少？",
+        "code": "",
+        "answer": "13.5",
+        "why": "乘法产生double值。"
+      }
+    ],
+    "practice": {
+      "prompt": "完整写出订单程序：输入姓名、非负整数数量，格式或范围不合法继续读；固定价格4.5；使用自定义函数 bill 返回总价；输出姓名和金额。",
+      "code": "#include \"splashkit.h\"\n\ndouble bill(double price, int quantity)\n{\n    return price * quantity;\n}\n\nint main()\n{\n    const double PRICE = 4.5;\n    write(\"Name: \");\n    string name = read_line();\n    int quantity;\n    do\n    {\n        write(\"Quantity: \");\n        string input = read_line();\n        while (!is_integer(input))\n        {\n            write(\"Whole number: \");\n            input = read_line();\n        }\n        quantity = to_integer(input);\n    }\n    while (quantity < 0);\n    double total = bill(PRICE, quantity);\n    write_line(name + \" pays: \" + to_string(total));\n    return 0;\n}",
+      "result": "输入 Alex、abc、-1、3 后，总价13.5；格式可能带尾零。",
+      "hints": [
+        "先列四步：姓名输入、数量验证、计算、输出。",
+        "数量必须在do外定义，以便条件读取。",
+        "循环内先验证格式，再转成整数。",
+        "定义double bill(double price,int quantity)，返回乘积。",
+        "main调用并输出。"
+      ],
+      "starter": "#include \"splashkit.h\"\n\nint main()\n{\n    // 在这里写自己的代码\n    return 0;\n}"
+    }
+  }
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pre=s=>'<pre>'+esc(s)+'</pre>';
+const words=s=>String(s).trim().toLowerCase().replace(/\r/g,'').replace(/[，,]\s*/g,',').replace(/[；;]/g,';').replace(/\s*([=+\-])\s*/g,'$1').replace(/\s+/g,' ');
+let state={selected:0,tab:0,answers:{},attempts:{},drafts:{},ratings:{},read:{},notes:{}};
+try{Object.assign(state,JSON.parse(localStorage.getItem('fit1045-personal-review-v1')||'{}'))}catch(e){}
+let i=state.selected,tab=state.tab,step=0,practiceMode='guided',hint=0;
+function save(){try{localStorage.setItem('fit1045-personal-review-v1',JSON.stringify(state))}catch(e){$('progress').textContent='浏览器无法保存记录，请导出'}stats()}
+function count(){return Object.keys(state.answers).filter(k=>state.answers[k]===true).length}
+function stats(){$('progress').textContent=units.length+' 个主题 · 手算 '+count()+' / '+units.length*2+' · 独立写过 '+Object.values(state.ratings).filter(v=>v==='independent').length+' / '+units.length}
+function key(k){return i+'_'+k}
+function button(label,action,cls=''){return '<button class="'+cls+'" onclick="'+action+'">'+label+'</button>'}
+function nav(){let q=$('search').value.trim().toLowerCase(), last='',html='';units.forEach((u,j)=>{if(q&&!JSON.stringify(u).toLowerCase().includes(q))return;if(u.stage!==last){html+='<h3>'+esc(u.stage)+'</h3>';last=u.stage}html+='<button class="'+(i===j?'active':'')+'" onclick="openUnit('+j+')">'+esc(u.title)+'<span>'+(state.ratings[j]==='independent'?'✓':state.read[j]?'已读':'')+'</span></button>'});$('nav').innerHTML=html||'<p class="small">没有匹配结果。</p>'}
+function openUnit(j,m=0){i=j;tab=m;step=0;practiceMode='guided';hint=0;state.selected=j;state.tab=m;$('sidebar').classList.remove('open');save();nav();render();window.scrollTo(0,0)}
+function switchTab(m){tab=m;state.tab=m;save();render()}
+function header(u){return '<div class="meta">'+esc(u.stage)+' · '+(i+1)+' / '+units.length+'</div><h1>'+esc(u.title)+'</h1><div class="note"><strong>复习重点</strong><p>'+esc(u.weak)+'</p></div><div class="tabs">'+['精讲与完整例子','代码手算','跟写 → 独立写','易错笔记'].map((t,j)=>button(t,'switchTab('+j+')',j===tab?'active':'')).join('')+'</div>'}
+function render(){let u=units[i];$('main').innerHTML=header(u)+(tab===0?lesson(u):tab===1?quiz(u):tab===2?practice(u):notes(u));if(tab===0)paintStep();if(tab===2)wireEditor();if(tab===1)wireQuiz(u)}
+function lesson(u){return '<div class="box"><h2>语法与理解</h2>'+u.lesson.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div><div class="box"><h2>完整示范程序</h2>'+pre(u.example.code)+'<div class="actions">'+button('复制代码','copyCode("example")')+'</div><h3>按步骤追踪</h3><p class="small">点击下一步，逐条查看已编写的执行过程。这里是教学演示，不是在线编译器。</p><div id="trace" class="step"></div><div class="actions">'+button('← 上一步','move(-1)')+button('下一步 →','move(1)','primary')+button('重来','resetStep()')+'</div><details><summary>展开完整运行结果</summary>'+pre(u.example.result)+'</details></div><div class="actions">'+button('已理解，开始手算 →','markRead()','primary')+'</div>'}
+function paintStep(){let e=units[i].example,t=e.steps;step=Math.max(0,Math.min(step,t.length));$('trace').innerHTML=step<t.length?'<span class="meta">步骤 '+(step+1)+' / '+t.length+'</span><p>'+esc(t[step])+'</p>':'<strong>执行结束</strong>'+pre(e.result)}
+function move(delta){step+=delta;paintStep()}function resetStep(){step=0;paintStep()}function markRead(){state.read[i]=true;save();nav();switchTab(1)}
+function quiz(u){return '<div class="box"><h2>先手算，再检查</h2><p class="small">输出按原顺序填写；多行可换行。代码阅读题独立于其他题。</p>'+u.questions.map((q,k)=>'<div class="question"><h3>题 '+(k+1)+' · '+esc(q.prompt)+'</h3>'+ (q.code?pre(q.code):'')+'<textarea id="q'+k+'" aria-label="你的答案">'+esc(state.drafts[key('q'+k)]||'')+'</textarea><div class="actions">'+button('检查答案','check('+k+')','primary')+button('看完整解析','revealQuiz('+k+')')+'</div><div id="feedback'+k+'"></div></div>').join('')+'<div class="actions">'+button('接着写代码 →','switchTab(2)','primary')+'</div></div>'}
+function wireQuiz(u){u.questions.forEach((q,k)=>{$('q'+k).oninput=e=>{state.drafts[key('q'+k)]=e.target.value;save()}})}
+function revealQuiz(k){let q=units[i].questions[k];$('feedback'+k).innerHTML='<div class="answer"><strong>参考答案</strong>'+pre(q.answer)+'<p>'+esc(q.why)+'</p></div>'}
+function check(k){let q=units[i].questions[k],value=$('q'+k).value,expected=q.answer,ok=words(value)===words(expected);if(/^\d+(\.\d+)?$/.test(expected.trim())&&/^\d+(\.\d+)?$/.test(value.trim()))ok=Number(value)===Number(expected);if(!value.trim()){$('feedback'+k).innerHTML='<div class="error">先尝试填写，再检查。</div>';return}state.answers[key(k)]=ok;state.attempts[key(k)]=(state.attempts[key(k)]||0)+1;save();$('feedback'+k).innerHTML='<div class="'+(ok?'correct':'error')+'">'+(ok?'正确。':'请对照参考答案，检查执行顺序或格式。')+'</div><div class="answer">'+pre(expected)+'<p>'+esc(q.why)+'</p></div>'}
+function practice(u){let p=u.practice,guided=practiceMode==='guided';return '<div class="box"><h2>从题目到代码</h2><p>'+esc(p.prompt)+'</p><div class="actions">'+button('第一轮：补全或跟写','setMode("guided")',guided?'primary':'')+button('第二轮：从空白开始','setMode("blank")',!guided?'primary':'')+'</div><p class="small">'+(guided?'先完成框架。下面的下划线或注释要自行替换。':'关闭答案，只保留题目。先写程序外框，再列输入、处理、输出。')+'</p><textarea class="editor" id="editor" aria-label="C++练习编辑器" spellcheck="false"></textarea><div class="actions">'+button('给我下一条提示','showHint()')+button('重置本轮代码','resetDraft()')+button('下载我的 .cpp','downloadDraft()')+button('对照完整参考代码','showSolution()','primary')+'</div><div id="hints"></div><div id="solution"></div><h3>完成标准</h3><ul class="list"><li>包含需要的程序外框、函数或变量声明。</li><li>参数、控制条件与题意一致；语句顺序正确。</li><li>至少验证题目给出的示例及一个不同输入。</li></ul><p class="small">这里提供代码对照与人工自评，不会假装在浏览器中真正编译 C++。复制到你的 SplashKit 项目可以运行。</p><div class="actions">'+button('还不会','rate("help")')+button('看提示能写','rate("guided")')+button('从空白能写并验证','rate("independent")','primary')+'<span id="rating">'+ratingText()+'</span></div></div><div class="actions">'+(i+1<units.length?button('下一主题 →','openUnit('+(i+1)+')','primary'):button('返回复习计划','dashboard()','primary'))+'</div>'}
+function downloadDraft(){const a=document.createElement('a');a.download='practice.cpp';a.href=URL.createObjectURL(new Blob([$('editor').value],{type:'text/plain;charset=utf-8'}));a.click();URL.revokeObjectURL(a.href)}
+function editorKey(){return key('code_'+practiceMode)}
+function baseDraft(){return practiceMode==='guided'?units[i].practice.starter:'#include "splashkit.h"\n\n'}
+function wireEditor(){$('editor').value=state.drafts[editorKey()]??baseDraft();$('editor').oninput=e=>{state.drafts[editorKey()]=e.target.value;save()}}
+function setMode(m){practiceMode=m;hint=0;render()}
+function resetDraft(){delete state.drafts[editorKey()];hint=0;save();render()}
+function showHint(){let h=units[i].practice.hints;hint=Math.min(hint+1,h.length);$('hints').innerHTML='<div class="step"><strong>写作思路 '+hint+' / '+h.length+'</strong><ol class="list">'+h.slice(0,hint).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'}
+function showSolution(){let p=units[i].practice;const same=$('editor').value.trim()===p.code.trim();$('solution').innerHTML='<div class="answer"><h3>完整参考程序</h3>'+pre(p.code)+button('复制参考代码','copyCode("practice")')+'<h3>预期运行结果</h3>'+pre(p.result)+'<h3>逐步构思与检查</h3><ol class="list">'+p.hints.map(x=>'<li>'+esc(x)+'</li>').join('')+'<li>对照输入、输出及每一条控制语句，再自行编译验证。</li></ol><p class="small">'+(same?'你的代码与参考版本完全相同。':'不同写法也可能正确，按要求和实际运行结果检查。')+'</p><p class="small">本机示例编译命令（将文件保存为 practice.cpp）</p>'+pre('clang++ practice.cpp -o practice -l SplashKit -Wall\n./practice')+'</div>'}
+function ratingText(){return ({help:'已记录：需要重学',guided:'已记录：有提示能完成',independent:'已记录：独立完成'})[state.ratings[i]]||'还未自评'}
+function rate(value){state.ratings[i]=value;save();nav();$('rating').textContent=ratingText()}
+function notes(u){return '<div class="box"><h2>复述一下你的理解</h2><p>'+esc(u.weak)+'</p><textarea id="note" placeholder="用自己的话解释，记录下一次需要复习的地方。">'+esc(state.notes[i]||'')+'</textarea><p class="small">点击保存，将笔记保存到当前浏览器。</p>'+button('保存','saveNote()','primary')+'</div>'}
+function saveNote(){state.notes[i]=$('note').value;save();$('note').insertAdjacentHTML('afterend','<p class="small">已保存。</p>')}
+async function copyCode(kind){let code=kind==='example'?units[i].example.code:units[i].practice.code;try{await navigator.clipboard.writeText(code);alert('已复制')}catch(e){let t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();alert('已复制或请手动选中代码复制。')}}
+function dashboard(){let weak=units.map((u,j)=>({u,j})).filter(({j})=>state.ratings[j]!=='independent'||[0,1].some(k=>state.answers[j+'_'+k]===false));$('main').innerHTML='<h1>复习计划</h1><p>每天选两到三个主题，先读、手算、再写。跟写时允许提示；第二轮关掉答案，从空白写并在本机运行。没有掌握的题保留到下一次。</p><div class="score"><div><strong>'+Object.keys(state.read).length+'</strong>已理解主题</div><div><strong>'+count()+' / '+units.length*2+'</strong>手算正确</div><div><strong>'+Object.values(state.ratings).filter(x=>x==='independent').length+'</strong>独立写过</div></div><div class="box"><h2>从这里继续</h2><p>优先攻克写代码、循环、return 与引用。每个主题有完整示例、两道理解题和一项独立编程任务。</p>'+button('继续上次主题','openUnit('+i+','+tab+')','primary')+'</div><div class="box"><h2>待复习主题</h2>'+weak.map(({u,j})=>'<div class="lessonlink"><span><span class="tag">'+esc(u.stage)+'</span> '+esc(u.title)+'</span>'+button('开始','openUnit('+j+')')+'</div>').join('')+'</div>';window.scrollTo(0,0)}
+function weakPage(){let a=units.map((u,j)=>({u,j}));$('main').innerHTML='<h1>我的薄弱点</h1><p>以下是各主题的常见难点。做错的理解题和自评需要帮助的编程题也在这里。</p>'+a.map(({u,j})=>'<div class="box"><h3>'+esc(u.stage+' · '+u.title)+'</h3><p>'+esc(u.weak)+'</p>'+u.questions.map((q,k)=>state.answers[j+'_'+k]===false?'<p class="error">待复习：'+esc(q.prompt)+'</p>':'').join('')+button('重学本主题','openUnit('+j+')')+' '+button('直接写代码','openUnit('+j+',2)')+'</div>').join('');window.scrollTo(0,0)}
+function handbook(){return '<h1>FIT1045 个人复习手册</h1><p>已学 P1–P4，P5–P6 留待后续课程。按个人薄弱点回顾，书写题请先独立完成，再检查完整代码。</p>'+units.map((u,j)=>'<section class="print-page"><h2>'+esc((j+1)+'. '+u.stage+' '+u.title)+'</h2><p><b>薄弱点：</b>'+esc(u.weak)+'</p>'+u.lesson.map(p=>'<p>'+esc(p)+'</p>').join('')+'<h3>完整示例</h3>'+pre(u.example.code)+'<h3>执行过程</h3><ol>'+u.example.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><b>运行结果</b>'+pre(u.example.result)+'<h3>练习与答案</h3>'+u.questions.map(q=>'<p><b>'+esc(q.prompt)+'</b></p>'+(q.code?pre(q.code):'')+pre(q.answer)+'<p>'+esc(q.why)+'</p>').join('')+'<h3>独立编程</h3><p>'+esc(u.practice.prompt)+'</p><h3>参考代码</h3>'+pre(u.practice.code)+'<p>结果：'+esc(u.practice.result)+'</p><ol>'+u.practice.hints.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></section>').join('')}
+$('search').oninput=nav;$('toggle').onclick=()=>$('sidebar').classList.toggle('open');$('home').onclick=dashboard;$('weak').onclick=weakPage;$('export').onclick=()=>{const a=document.createElement('a');a.download='FIT1045-review-progress.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.click();URL.revokeObjectURL(a.href)};$('print').onclick=()=>window.print();$('handbook').innerHTML=handbook();nav();stats();dashboard();
+</script>
+</body></html>
